@@ -2,14 +2,12 @@ import { useRef } from 'react'
 import { experiencias } from '../data/conteudo'
 import { gsap, SplitText, subirLetras, useAnimacao } from '../lib/animacao'
 import { useMidia } from '../hooks/useMidia'
-import { comMovimento } from '../lib/movimento'
 import estilos from './Experiencia.module.css'
 import { SemQuebra } from './SemQuebra'
 
 export function Experiencia() {
   const secao = useRef<HTMLElement>(null)
   const telaBaixa = useMidia('(max-height: 620px)')
-  const estatica = telaBaixa || !comMovimento()
 
   useAnimacao(secao, (el) => {
     subirLetras(el.querySelector('h2')!)
@@ -47,7 +45,7 @@ export function Experiencia() {
   })
 
   return (
-    <section ref={secao} id="experiencia" className={`${estilos.secao} ${estatica ? estilos.estatica : ''}`}>
+    <section ref={secao} id="experiencia" className={`${estilos.secao} ${telaBaixa ? estilos.estatica : ''}`}>
       <h2 className={estilos.titulo}>Experiência</h2>
       {experiencias.map((exp) => (
         <div key={exp.empresa} className={estilos.cartao} data-cartao>

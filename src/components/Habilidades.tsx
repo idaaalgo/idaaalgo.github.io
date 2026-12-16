@@ -2,7 +2,6 @@ import { useRef, useState, type CSSProperties } from 'react'
 import { camadas } from '../data/conteudo'
 import { gsap, limitar, ScrollTrigger, useAnimacao } from '../lib/animacao'
 import { useMidia } from '../hooks/useMidia'
-import { comMovimento } from '../lib/movimento'
 import estilos from './Habilidades.module.css'
 
 // Trechos da rolagem, de 0 (topo da cena) a 1 (fim da cena)
@@ -17,7 +16,6 @@ export function Habilidades() {
   // -1 = nenhuma camada em destaque
   const [ativa, setAtiva] = useState(-1)
   const telaBaixa = useMidia('(max-height: 500px)')
-  const estatica = telaBaixa || !comMovimento()
 
   useAnimacao(cena, (el) => {
     // As placas chegam espalhadas, se encaixam e depois se abrem, sempre girando
@@ -60,7 +58,7 @@ export function Habilidades() {
   })
 
   return (
-    <section ref={cena} id="habilidades" className={`${estilos.cena} ${estatica ? estilos.estatica : ''}`}>
+    <section ref={cena} id="habilidades" className={`${estilos.cena} ${telaBaixa ? estilos.estatica : ''}`}>
       <div className={estilos.palco}>
         <h2 className={`gigante ${estilos.palavra}`}>Habilidades</h2>
 

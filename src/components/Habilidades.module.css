@@ -274,7 +274,7 @@
   }
 }
 
-/* Versão parada (animações desligadas ou tela muito baixa): tudo visível, em sequência */
+/* Tela muito baixa, como celular deitado: tudo visível, em sequência */
 .estatica {
   --lado: min(16rem, 50vw);
   --abrir: 1 !important;

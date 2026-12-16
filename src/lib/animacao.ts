@@ -3,7 +3,6 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import type { RefObject } from 'react'
-import { comMovimento } from './movimento'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText)
 // No celular, a barra de endereço que some e aparece não deve recalcular tudo
@@ -15,7 +14,6 @@ export const limitar = (valor: number, min = 0, max = 1) => Math.min(max, Math.m
 
 /**
  * Roda `animar` quando o componente aparece e desfaz tudo quando ele sai.
- * Com as animações desligadas, a página aparece pronta e parada.
  * Seletores dentro de `animar` só enxergam o que está dentro de `escopo`.
  */
 export function useAnimacao(
@@ -25,7 +23,7 @@ export function useAnimacao(
   useGSAP(
     () => {
       const elemento = escopo.current
-      if (!elemento || !comMovimento()) return
+      if (!elemento) return
       return animar(elemento)
     },
     { scope: escopo },

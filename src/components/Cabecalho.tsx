@@ -11,12 +11,7 @@ const links = [
   { href: '#contato', texto: 'Contato' },
 ]
 
-type Props = {
-  movimento: boolean
-  aoMudarMovimento: (ligado: boolean) => void
-}
-
-export function Cabecalho({ movimento, aoMudarMovimento }: Props) {
+export function Cabecalho() {
   const { tema, alternar } = useTema()
   const [aberto, setAberto] = useState(false)
 
@@ -44,17 +39,6 @@ export function Cabecalho({ movimento, aoMudarMovimento }: Props) {
       </nav>
 
       <div className={estilos.acoes}>
-        <button
-          type="button"
-          className={estilos.botao}
-          onClick={() => aoMudarMovimento(!movimento)}
-          aria-label={movimento ? 'Desligar animações' : 'Ligar animações'}
-          title={movimento ? 'Desligar animações' : 'Ligar animações'}
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path d={movimento ? 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z' : 'M7.5 4.5l12 7.5-12 7.5z'} fill="currentColor" />
-          </svg>
-        </button>
         <button
           type="button"
           className={estilos.botao}

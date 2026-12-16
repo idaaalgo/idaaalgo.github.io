@@ -151,13 +151,9 @@
   }
 }
 
-:global(:root[data-movimento='nao']) .secao > h2 {
-  margin-left: var(--margem);
-}
-
 /* Com espaço na tela, cada painel para no meio e o próximo chega por cima */
 @media (min-width: 861px) and (min-height: 560px) {
-  :global(:root[data-movimento='sim']) .lista {
+  .lista {
     /* flex, e não grid: em grid, o sticky fica preso à própria linha */
     display: flex;
     flex-direction: column;
@@ -165,7 +161,7 @@
     padding-bottom: 12svh;
   }
 
-  :global(:root[data-movimento='sim']) .moldura {
+  .moldura {
     position: sticky;
     top: calc(50svh - min(17rem, 37.5svh) + 1.5rem);
   }

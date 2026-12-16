@@ -98,7 +98,7 @@
   }
 }
 
-/* Versão parada. Em telas baixas o cartão pode não caber inteiro, então rola normalmente */
+/* Em telas baixas o cartão pode não caber inteiro, então rola normalmente */
 .estatica {
   --pausa: 0px;
 }

@@ -1,31 +1,25 @@
+.secao {
+  height: 560svh;
+}
+
+/* As frases dividem o mesmo lugar, no centro da tela */
 .palco {
+  position: sticky;
+  top: 0;
   display: grid;
-  gap: 0.8em;
+  align-items: center;
   max-width: 80rem;
+  height: 100svh;
   margin-inline: auto;
-  padding: clamp(7rem, 22svh, 14rem) var(--margem);
-  font-size: clamp(1.6rem, 3.9vw, 3.5rem);
+  padding: 4.5rem var(--margem) 1rem;
+  font-size: min(clamp(2rem, 5.4vw, 5.25rem), 8.5svh);
   font-weight: 700;
   font-stretch: 110%;
   letter-spacing: -0.035em;
   line-height: 1.15;
 }
 
-/* Com animações, as frases dividem o mesmo lugar no centro da tela */
-:global(:root[data-movimento='sim']) .secao {
-  height: 560svh;
-}
-
-:global(:root[data-movimento='sim']) .palco {
-  position: sticky;
-  top: 0;
-  align-items: center;
-  height: 100svh;
-  padding-block: 4.5rem 1rem;
-  font-size: min(clamp(2rem, 5.4vw, 5.25rem), 8.5svh);
-}
-
-:global(:root[data-movimento='sim']) .palco p {
+.palco p {
   grid-area: 1 / 1;
 }
 

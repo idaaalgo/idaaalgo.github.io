@@ -23,20 +23,15 @@
       content="Experiência, projetos e contato. Sistemas corporativos com C#, Java e SQL Server."
     />
     <script>
-      // Define tema e movimento antes de desenhar a página, para ela não piscar.
+      // Define o tema antes de desenhar a página, para ela não piscar.
       ;(function () {
         var salvo = null
-        var movimento = null
         try {
           salvo = localStorage.getItem('tema')
-          movimento = localStorage.getItem('movimento')
         } catch (e) {}
         var escuro = window.matchMedia('(prefers-color-scheme: dark)').matches
         document.documentElement.dataset.theme =
           salvo === 'dark' || salvo === 'light' ? salvo : escuro ? 'dark' : 'light'
-        var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        document.documentElement.dataset.movimento =
-          movimento === 'sim' || movimento === 'nao' ? movimento : reduzido ? 'nao' : 'sim'
       })()
     </script>
   </head>

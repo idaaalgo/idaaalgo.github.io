@@ -4,10 +4,9 @@ import { useEffect } from 'react'
 import { gsap, ScrollTrigger } from '../lib/animacao'
 
 /** Dá inércia à rolagem do mouse e mantém o GSAP no mesmo ritmo. */
-export function useRolagemSuave(movimento: boolean) {
+export function useRolagemSuave() {
   useEffect(() => {
     document.fonts.ready.then(() => ScrollTrigger.refresh())
-    if (!movimento) return
 
     const lenis = new Lenis({ anchors: true, lerp: 0.09 })
     const quadro = (tempo: number) => lenis.raf(tempo * 1000)
@@ -19,5 +18,5 @@ export function useRolagemSuave(movimento: boolean) {
       gsap.ticker.remove(quadro)
       lenis.destroy()
     }
-  }, [movimento])
+  }, [])
 }
