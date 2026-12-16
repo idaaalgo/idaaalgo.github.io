@@ -1,0 +1,113 @@
+.titulo {
+  padding: clamp(5rem, 16svh, 10rem) var(--margem) clamp(2.5rem, 8svh, 5rem);
+  font-size: clamp(3rem, 12.5vw, 13rem);
+  font-weight: 750;
+  font-stretch: 116%;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+/*
+  Cada cartão para no topo e o seguinte sobe por cima.
+  --pausa é o trecho de rolagem em que ele fica parado, para dar tempo de ler.
+*/
+.secao {
+  --pausa: 45svh;
+}
+
+.secao::after {
+  content: '';
+  display: block;
+  height: var(--pausa);
+}
+
+.cartao {
+  position: sticky;
+  top: 0;
+}
+
+.cartao + .cartao {
+  margin-top: var(--pausa);
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 100svh;
+  padding: calc(4.25rem + 5svh) var(--margem) 6svh;
+  border-radius: 2rem;
+  background: var(--superficie);
+  transition: background-color 0.35s;
+}
+
+.cartao:nth-of-type(2) .conteudo {
+  background: var(--campo);
+  color: var(--campo-texto);
+}
+
+.cartao:nth-of-type(3) .conteudo {
+  background: #1c1f26;
+  color: #f1f2f5;
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 600;
+}
+
+.topo p + p {
+  text-align: right;
+}
+
+.empresa {
+  font-size: min(15vw, 38svh);
+  font-weight: 750;
+  font-stretch: 116%;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.base {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem clamp(2rem, 6vw, 6rem);
+}
+
+.cargo {
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.atividades {
+  display: grid;
+  gap: 0.7rem;
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 760px) {
+  .base {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Versão parada. Em telas baixas o cartão pode não caber inteiro, então rola normalmente */
+.estatica {
+  --pausa: 0px;
+}
+
+.estatica .cartao {
+  position: relative;
+}
+
+.estatica .conteudo {
+  min-height: 0;
+  padding-top: 4rem;
+}

@@ -1,0 +1,82 @@
+/* Fica presa no fundo da tela, atrás da página, até a página terminar de subir */
+.secao {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  min-height: 100svh;
+  padding: calc(4.25rem + 6svh) var(--margem) 6svh;
+  background: var(--campo);
+  color: var(--campo-texto);
+  transition: background-color 0.35s;
+}
+
+.titulo {
+  color: var(--campo-titulo);
+  font-size: min(14vw, 24svh);
+}
+
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.texto {
+  font-size: clamp(1.0625rem, 1.6vw, 1.375rem);
+  font-weight: 500;
+}
+
+.email {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.9rem 1.75rem;
+  border: 1.5px solid var(--campo-texto);
+  border-radius: 99px;
+  background: var(--campo-texto);
+  color: var(--campo);
+  font-size: clamp(1rem, 1.8vw, 1.5rem);
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.email:hover {
+  background: transparent;
+  color: var(--campo-texto);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 2rem;
+  font-weight: 600;
+}
+
+.links a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  text-underline-offset: 0.3em;
+}
+
+.links a:hover {
+  text-decoration-thickness: 3px;
+}
+
+.secao a:focus-visible {
+  outline-color: var(--campo-texto);
+}
+
+/* Se não couber na tela, rola como uma seção comum */
+@media (max-height: 560px) {
+  .secao {
+    position: relative;
+  }
+}

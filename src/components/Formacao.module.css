@@ -1,0 +1,52 @@
+.secao {
+  max-width: 90rem;
+  margin-inline: auto;
+  padding: clamp(5rem, 14svh, 9rem) var(--margem) clamp(7rem, 24svh, 14rem);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem clamp(2rem, 6vw, 6rem);
+  font-size: 1.0625rem;
+}
+
+.grade h2 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: 700;
+  font-stretch: 115%;
+  letter-spacing: -0.03em;
+}
+
+.principal {
+  margin-bottom: 0.25rem;
+  font-size: 1.375rem;
+  font-weight: 650;
+}
+
+.suave {
+  margin-top: 0.75rem;
+  color: var(--texto-suave);
+}
+
+.idioma {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--linha);
+}
+
+.idioma dt {
+  font-weight: 600;
+}
+
+.idioma dd {
+  color: var(--texto-suave);
+}
+
+@media (max-width: 760px) {
+  .grade {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,172 @@
+.secao {
+  padding-block: clamp(5rem, 16svh, 10rem) clamp(4rem, 10svh, 8rem);
+  overflow-x: clip;
+}
+
+.lista {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  max-width: 100rem;
+  margin: clamp(2rem, 5vw, 4rem) auto 0;
+  padding-inline: var(--margem);
+}
+
+.painel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: min(34rem, 75svh);
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: var(--superficie);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1.75rem, 4.5vw, 4.5rem);
+}
+
+.info h3 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  font-stretch: 115%;
+  letter-spacing: -0.035em;
+}
+
+.info p {
+  margin-top: 1.1rem;
+  color: var(--texto-suave);
+  font-size: 1.0625rem;
+}
+
+.tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  margin-top: 1.25rem;
+  font-weight: 600;
+}
+
+.info a {
+  margin-top: 1.75rem;
+  color: var(--destaque);
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+
+.info a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.visual {
+  display: grid;
+  min-width: 0;
+}
+
+/* ScreenMatch: as rotas da aplicação */
+.rotas {
+  display: grid;
+  align-content: center;
+  padding: clamp(1.75rem, 4vw, 4rem);
+  overflow: hidden;
+  background: #1c1f26;
+  color: #f1f2f5;
+}
+
+.rotas li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  gap: 1rem;
+  padding-block: 1.1rem;
+  font-size: clamp(0.9375rem, 1.3vw, 1.125rem);
+}
+
+.rotas li + li {
+  border-top: 1px solid #343945;
+}
+
+.rotas code {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+.rotas code:first-child {
+  color: #ff8a5b;
+  font-weight: 700;
+}
+
+.rotas span {
+  color: #a9afbb;
+}
+
+/* Portfólio: o tema escuro avança sobre o claro */
+.temas {
+  --corte: 50%;
+  position: relative;
+  min-height: 14rem;
+  font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+  font-weight: 700;
+  font-stretch: 115%;
+  letter-spacing: -0.03em;
+}
+
+.claro,
+.escuro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  background: #dfe2e8;
+  color: #14161b;
+}
+
+.escuro {
+  background: #1c1f26;
+  color: #f1f2f5;
+  clip-path: inset(0 0 0 var(--corte));
+}
+
+.claro span,
+.escuro span {
+  width: 50%;
+  text-align: center;
+}
+
+.escuro span {
+  margin-left: 50%;
+}
+
+@media (max-width: 860px) {
+  .painel {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .rotas li {
+    grid-template-columns: 4.5rem 1fr auto;
+    gap: 0.5rem;
+  }
+}
+
+:global(:root[data-movimento='nao']) .secao > h2 {
+  margin-left: var(--margem);
+}
+
+/* Com espaço na tela, cada painel para no meio e o próximo chega por cima */
+@media (min-width: 861px) and (min-height: 560px) {
+  :global(:root[data-movimento='sim']) .lista {
+    /* flex, e não grid: em grid, o sticky fica preso à própria linha */
+    display: flex;
+    flex-direction: column;
+    gap: 45svh;
+    padding-bottom: 12svh;
+  }
+
+  :global(:root[data-movimento='sim']) .moldura {
+    position: sticky;
+    top: calc(50svh - min(17rem, 37.5svh) + 1.5rem);
+  }
+}

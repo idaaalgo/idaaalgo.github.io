@@ -1,0 +1,18 @@
+.titulo {
+  font-weight: 750;
+  font-stretch: 110%;
+  line-height: 1;
+}
+
+/* O recorte esconde as letras antes de subirem; a folga preserva o "g" */
+.palavra {
+  display: flex;
+  overflow: clip;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+.palavra > span {
+  display: block;
+  margin-inline: -0.02em;
+}

@@ -1,0 +1,97 @@
+.barra {
+  position: fixed;
+  inset: 0.75rem max(0.75rem, calc(var(--margem) - 1.25rem)) auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 3.5rem;
+  padding-inline: 1.25rem;
+  border-radius: 1.75rem;
+  background: var(--barra);
+  backdrop-filter: saturate(1.6) blur(18px);
+}
+
+.marca {
+  font-weight: 650;
+  font-stretch: 110%;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu {
+  display: flex;
+  gap: clamp(1rem, 2.4vw, 2.25rem);
+  font-size: 0.9375rem;
+}
+
+.menu a {
+  padding-block: 0.5rem;
+  color: var(--texto-suave);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.menu a:hover {
+  color: var(--texto);
+}
+
+.acoes {
+  display: flex;
+  margin-right: -0.625rem;
+}
+
+.botao {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.botao:hover {
+  color: var(--destaque);
+}
+
+.botaoMenu {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .botaoMenu {
+    display: grid;
+  }
+
+  .menu {
+    position: absolute;
+    inset: calc(100% - 1.75rem) 0 auto;
+    z-index: -1;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 2rem 1.25rem 1.25rem;
+    background: var(--fundo);
+    border-radius: 0 0 1.75rem 1.75rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+
+  .barra[data-aberto='true'] {
+    background: var(--fundo);
+    backdrop-filter: none;
+  }
+
+  .barra[data-aberto='true'] .menu {
+    display: flex;
+  }
+
+  .menu a {
+    padding-block: 0.75rem;
+    color: var(--texto);
+  }
+}
